@@ -1,0 +1,77 @@
+<div class="dashboard-layout">
+  <aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+    <div class="brand">
+      <div class="brand-left">
+        <mat-icon>shield</mat-icon>
+        <div class="brand-text">
+          <h3>Admin</h3>
+        </div>
+      </div>
+      <button class="collapse-btn" (click)="toggleSidebar()">
+        <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+      </button>
+    </div>
+
+    <nav class="menu">
+      <a routerLink="/admin/dashboard"><mat-icon>dashboard</mat-icon><span>Dashboard</span></a>
+      <a class="active" routerLink="/admin/users"><mat-icon>people</mat-icon><span>Manage Users</span></a>
+      <a routerLink="/admin/properties"><mat-icon>apartment</mat-icon><span>All Properties</span></a>
+      <a routerLink="/admin/bookings"><mat-icon>event_note</mat-icon><span>All Bookings</span></a>
+      <a routerLink="/admin/reports"><mat-icon>analytics</mat-icon><span>Reports</span></a>
+      <a routerLink="/admin/settings"><mat-icon>settings</mat-icon><span>Settings</span></a>
+      <a class="logout-link" (click)="logout()"><mat-icon>logout</mat-icon><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="header">
+      <div>
+        <h1>Manage Users</h1>
+        <p>View and manage all registered users</p>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">Loading users...</div>
+
+    <div class="table-container" *ngIf="!isLoading">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Registered</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>#{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone || 'N/A' }}</td>
+            <td>
+              <span class="role-badge" [class]="user.role">
+                {{ user.role | titlecase }}
+              </span>
+            </td>
+            <td>{{ formatDate(user.created_at) }}</td>
+            <td>
+              <button class="action-btn delete" (click)="deleteUser(user.id)" *ngIf="user.role !== 'admin'">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="empty-state" *ngIf="users.length === 0">
+        <mat-icon>people_outline</mat-icon>
+        <h3>No Users Yet</h3>
+        <p>Registered users will appear here</p>
+      </div>
+    </div>
+  </main>
+</div>

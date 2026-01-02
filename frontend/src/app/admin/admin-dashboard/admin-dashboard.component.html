@@ -1,0 +1,188 @@
+<div class="dashboard-layout">
+
+  <aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+
+    <div class="brand">
+      <div class="brand-left">
+        <mat-icon>shield</mat-icon>
+        <div class="brand-text">
+          <h3>Admin</h3>
+        </div>
+      </div>
+
+      <button class="collapse-btn" (click)="toggleSidebar()">
+        <mat-icon>
+          {{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}
+        </mat-icon>
+      </button>
+    </div>
+
+    <nav class="menu">
+      <a class="active" routerLink="/admin/dashboard">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/admin/users">
+        <mat-icon>people</mat-icon>
+        <span>Manage Users</span>
+      </a>
+
+      <a routerLink="/admin/properties">
+        <mat-icon>apartment</mat-icon>
+        <span>All Properties</span>
+      </a>
+
+      <a routerLink="/admin/bookings">
+        <mat-icon>event_note</mat-icon>
+        <span>All Bookings</span>
+      </a>
+
+      <a routerLink="/admin/reports">
+        <mat-icon>analytics</mat-icon>
+        <span>Reports</span>
+      </a>
+
+      <a routerLink="/admin/settings">
+        <mat-icon>settings</mat-icon>
+        <span>Settings</span>
+      </a>
+
+      <a class="logout-link" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <div class="header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Platform overview and management</p>
+      </div>
+
+      <button class="logout-btn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    </div>
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div>
+          <p>Total Users</p>
+          <h2>{{ totalUsers }}</h2>
+        </div>
+        <mat-icon class="icon purple">people</mat-icon>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Total Owners</p>
+          <h2>{{ totalOwners }}</h2>
+        </div>
+        <mat-icon class="icon orange">business_center</mat-icon>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Total Tenants</p>
+          <h2>{{ totalTenants }}</h2>
+        </div>
+        <mat-icon class="icon blue">person_search</mat-icon>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Total Properties</p>
+          <h2>{{ totalProperties }}</h2>
+        </div>
+        <mat-icon class="icon green">home_work</mat-icon>
+      </div>
+
+    </section>
+
+    <section class="stats-grid secondary">
+
+      <div class="stat-card small">
+        <div>
+          <p>Pending Bookings</p>
+          <h2>{{ pendingBookings }}</h2>
+        </div>
+        <mat-icon class="icon yellow">schedule</mat-icon>
+      </div>
+
+      <div class="stat-card small">
+        <div>
+          <p>Approved Bookings</p>
+          <h2>{{ approvedBookings }}</h2>
+        </div>
+        <mat-icon class="icon teal">check_circle</mat-icon>
+      </div>
+
+      <div class="stat-card small">
+        <div>
+          <p>Rejected Bookings</p>
+          <h2>{{ rejectedBookings }}</h2>
+        </div>
+        <mat-icon class="icon red">cancel</mat-icon>
+      </div>
+
+      <div class="stat-card small">
+        <div>
+          <p>Available Properties</p>
+          <h2>{{ availableProperties }}</h2>
+        </div>
+        <mat-icon class="icon sky">domain</mat-icon>
+      </div>
+
+    </section>
+
+    <section class="actions">
+      <h3>Quick Actions</h3>
+
+      <div class="action-buttons">
+        <button class="primary" routerLink="/admin/users">
+          <mat-icon>people</mat-icon>
+          Manage Users
+        </button>
+
+        <button routerLink="/admin/properties">
+          <mat-icon>apartment</mat-icon>
+          View Properties
+        </button>
+
+        <button routerLink="/admin/bookings">
+          <mat-icon>event_note</mat-icon>
+          View Bookings
+        </button>
+
+        <button routerLink="/admin/reports">
+          <mat-icon>analytics</mat-icon>
+          Generate Reports
+        </button>
+      </div>
+    </section>
+
+    <section class="recent-section">
+      <h3>Recent Activity</h3>
+
+      <div class="activity-list">
+        <div class="activity-item" *ngFor="let activity of recentActivities">
+          <div class="activity-icon" [class]="activity.type">
+            <mat-icon>{{ activity.icon }}</mat-icon>
+          </div>
+          <div class="activity-info">
+            <h4>{{ activity.title }}</h4>
+            <p>{{ activity.description }}</p>
+          </div>
+          <span class="activity-time">{{ activity.time }}</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

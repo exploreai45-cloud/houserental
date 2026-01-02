@@ -1,0 +1,73 @@
+<div class="dashboard-layout">
+  <aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+    <div class="brand">
+      <div class="brand-left">
+        <mat-icon>shield</mat-icon>
+        <div class="brand-text">
+          <h3>Admin</h3>
+        </div>
+      </div>
+      <button class="collapse-btn" (click)="toggleSidebar()">
+        <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+      </button>
+    </div>
+
+    <nav class="menu">
+      <a routerLink="/admin/dashboard"><mat-icon>dashboard</mat-icon><span>Dashboard</span></a>
+      <a routerLink="/admin/users"><mat-icon>people</mat-icon><span>Manage Users</span></a>
+      <a class="active" routerLink="/admin/properties"><mat-icon>apartment</mat-icon><span>All Properties</span></a>
+      <a routerLink="/admin/bookings"><mat-icon>event_note</mat-icon><span>All Bookings</span></a>
+      <a routerLink="/admin/reports"><mat-icon>analytics</mat-icon><span>Reports</span></a>
+      <a routerLink="/admin/settings"><mat-icon>settings</mat-icon><span>Settings</span></a>
+      <a class="logout-link" (click)="logout()"><mat-icon>logout</mat-icon><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="header">
+      <div>
+        <h1>All Properties</h1>
+        <p>View all listed properties on the platform</p>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">Loading properties...</div>
+
+    <div class="table-container" *ngIf="!isLoading">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Rent</th>
+            <th>Owner</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let property of properties">
+            <td>#{{ property.id }}</td>
+            <td>{{ property.title }}</td>
+            <td>{{ property.location }}, {{ property.city }}</td>
+            <td>₹{{ property.rent }}</td>
+            <td>{{ property.owner_name }}</td>
+            <td>
+              <span class="status-badge" [class]="property.status">
+                {{ property.status | titlecase }}
+              </span>
+            </td>
+            <td>{{ formatDate(property.created_at) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="empty-state" *ngIf="properties.length === 0">
+        <mat-icon>home_work</mat-icon>
+        <h3>No Properties Yet</h3>
+        <p>Listed properties will appear here</p>
+      </div>
+    </div>
+  </main>
+</div>
